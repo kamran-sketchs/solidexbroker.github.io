@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLIDEX | Global Industrial Machinery Brokerage & Indenting</title>
+    <style>
+        /* Modern Industrial & Trust Color Palette */
+        :root {
+            --navy-primary: #0F2027;      /* Trust, high-value trade finance & institution */
+            --teal-industrial: #203A43;  /* Advanced engineering & machinery */
+            --accent-gold: #D4AF37;      /* Premium tier brokerage execution */
+            --bg-light: #F4F7F6;         /* Clean background */
+            --text-dark: #2C3E50;
+            --text-muted: #7F8C8D;
+            --logo-charcoal: #4D4D4D;    /* Exact color match from your original logo text */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Global Header --- */
+        header {
+            background: #FFFFFF;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Scaled container to perfectly display your vector logo mark */
+        .logo-svg {
+            height: 55px;
+            width: auto;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-left: 35px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--teal-industrial);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(135deg, rgba(15, 32, 39, 0.95), rgba(32, 58, 67, 0.85)), 
+                        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 8%;
+            color: #FFFFFF;
+            margin-top: 85px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 700;
+            max-width: 850px;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 650px;
+            margin-bottom: 40px;
+            color: #BDC3C7;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: var(--navy-primary);
+            padding: 16px 36px;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+        }
+
+        /* --- Core Sectors Section --- */
+        .sectors {
+            padding: 90px 8%;
+            background: #FFFFFF;
+        }
+
+        .section-title {
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--navy-primary);
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            margin-top: 10px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            max-width: 600px;
+        }
+
+        .sector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .sector-card {
+            background: var(--bg-light);
+            padding: 40px;
+            border-top: 4px solid var(--teal-industrial);
+            transition: all 0.3s ease;
+        }
+
+        .sector-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            border-top-color: var(--accent-gold);
+        }
+
+        .sector-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--navy-primary);
+        }
+
+        /* --- The Pipeline / Workflow Section --- */
+        .pipeline {
+            padding: 90px 8%;
+            background: var(--navy-primary);
+            color: #FFFFFF;
+        }
+
+        .pipeline .section-title {
+            color: #FFFFFF;
+        }
+
+        .pipe-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 60px;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        .pipe-step {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(255,255,255,0.03);
+            padding: 35px;
+            border-left: 2px solid var(--accent-gold);
+        }
+
+        .step-num {
+            font-size: 14px;
+            color: var(--accent-gold);
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .pipe-step h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .pipe-step p {
+            color: #A6ACAF;
+            font-size: 15px;
+        }
+
+        /* --- Sourcing Procurement Form --- */
+        .contact-section {
+            padding: 90px 8%;
+            background: #FFFFFF;
+        }
+
+        .procure-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .procure-info h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--navy-primary);
+        }
+
+        .procure-info p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--teal-industrial);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D5D8DC;
+            background: var(--bg-light);
+            outline: none;
+            font-size: 15px;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--teal-industrial);
+            background: #FFFFFF;
+        }
+
+        .submit-btn {
+            background: var(--navy-primary);
+            color: #FFFFFF;
+            border: none;
+            padding: 15px 40px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-gold);
+            color: var(--navy-primary);
+        }
+
+        /* --- Corporate Footer --- */
+        footer {
+            background: #0B171B;
+            color: #7F8C8D;
+            padding: 60px 8% 30px;
+            border-top: 4px solid var(--teal-industrial);
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #7F8C8D;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            nav { display: none; }
+            .hero h1 { font-size: 32px; }
+            .procure-box { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <svg class="logo-svg" viewBox="0 0 540 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#4D4D4D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="42" y="24" width="28" height="15"/>
+                    <path d="M34 39H78V50H34V39Z"/>
+                    <path d="M42 50L49 66H63L70 50H42Z"/>
+                    <line x1="56" y1="66" x2="56" y2="92"/>
+                    <path d="M 18 90 A 46 46 0 0 1 94 90"/>
+                    <path d="M14 90H98"/>
+                    <path d="M13 100H99"/>
+                    <path d="M15 110H97"/>
+                    <path d="M20 120H92"/>
+                    <path d="M28 130H84"/>
+                    <path d="M41 140H71"/>
+                    <path d="M51 148H61"/>
+                </g>
+                <text x="130" y="94" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="900" fill="#4D4D4D" letter-spacing="4">SOLIDEX</text>
+                <text x="132" y="132" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#4D4D4D" letter-spacing="7">SINCE 2026</text>
+            </svg>
+        </div>
+        <nav>
+            <a href="#sectors" class="active">Industrial Sectors</a>
+            <a href="#pipeline">The Pipeline</a>
+            <a href="#procure">Inquire Machinery</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Connecting Bangladeshi Enterprise with Global Machine Manufacturers</h1>
+        <p>A premier tier-1 indenting agency. We bridge local industrial manufacturing capacity with world-class engineering solutions across Europe, China, and Japan.</p>
+        <a href="#procure" class="btn-primary">Initiate Sourcing Request</a>
+    </section>
+
+    <section class="sectors" id="sectors">
+        <h2 class="section-title">Core Competencies</h2>
+        <p class="section-subtitle">We secure distribution channels and technical Indents for high-yield heavy industrial machinery.</p>
+        
+        <div class="sector-grid">
+            <div class="sector-card">
+                <h3>Printing & Packaging Lines</h3>
+                <p>Advanced high-speed flexographic presses, computer-to-plate (CTP) lines, rigid box manufacturing setups, and high-precision converting machinery.</p>
+            </div>
+            <div class="sector-card">
+                <h3>Textile & Apparel Automation</h3>
+                <p>Industrial spinning frames, advanced automated sewing lines, circular knitting machinery, and smart finishing setups from tier-1 global OEMs.</p>
+            </div>
+            <div class="sector-card">
+                <h3>Heavy Machinery & Components</h3>
+                <p>Custom engineering machinery lines, heavy industrial components, and turn-key factory floor configuration units.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pipeline" id="pipeline">
+        <h2 class="section-title">The Indenting Pipeline</h2>
+        
+        <div class="pipe-container">
+            <div class="pipe-step">
+                <div class="step-num">STAGE 01</div>
+                <h3>Demand Localization</h3>
+                <p>We analyze the hardware blueprints and production throughput expectations of industrial buyers within Bangladesh.</p>
+            </div>
+            <div class="pipe-step">
+                <div class="step-num">STAGE 02</div>
+                <h3>Global Vendor Matching</h3>
+                <p>We leverage our trusted network of international machinery manufacturers to source components meeting precise specifications at optimal price points.</p>
+            </div>
+            <div class="pipe-step">
+                <div class="step-num">STAGE 03</div>
+                <h3>Structured Execution</h3>
+                <p>Our agency handles the complex layers of indentation contracts, Proforma Invoice (PI) validation, and strict alignment with trade banking protocols (L/C).</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="procure">
+        <h2 class="section-title">Global Sourcing Desk</h2>
+        
+        <div class="procure-box">
+            <div class="procure-info">
+                <h3>Establish Connection</h3>
+                <p>Whether you are a manufacturing plant seeking specialized machinery, or an international OEM aiming to access the high-growth Bangladeshi industrial market, Solidex provides a secure entry vector.</p>
+                <p><strong>Corporate Operations:</strong> Dhaka, Bangladesh</p>
+                <p><strong>Engagement Focus:</strong> B2B Indenting, Proforma Validation, OEM Representation, Regulatory Advisory.</p>
+            </div>
+            
+            <form class="procure-form" onsubmit="event.preventDefault(); alert('Machinery sourcing request logged into Solidex Enterprise CRM.');">
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" placeholder="e.g., Industrial Manufacturing Ltd." required>
+                </div>
+                <div class="form-group">
+                    <label>Target Sector</label>
+                    <select required>
+                        <option value="">Select Industrial Vertical</option>
+                        <option value="printing">Printing & Packaging Machinery</option>
+                        <option value="textile">Textiles & Garments Automation</option>
+                        <option value="heavy">Heavy Industrial Plant Units</option>
+                        <option value="other">Other High-Value Capital Machinery</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Machinery Specifications & Scope</label>
+                    <textarea rows="4" placeholder="Detail your specific machine lines, required origin (e.g., China, Germany), and production throughput capacity parameters..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Procurement Ticket</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Solidex Ltd.</h4>
+                <p>B2B Capital Machinery Indenting & Brokerage Partners.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Trade Hubs</h4>
+                <ul>
+                    <li><a href="#">Dhaka Region (Local Link)</a></li>
+                    <li><a href="#">East Asian Manufacturers</a></li>
+                    <li><a href="#">European Engineering Desk</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Operational Scope</h4>
+                <ul>
+                    <li><a href="#">Indenting Contracts</a></li>
+                    <li><a href="#">Letter of Credit Alignment</a></li>
+                    <li><a href="#">OEM Technical Brokerage</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SOLIDEX. All rights reserved. Trade Clearance & Indenting Agency Operations.</p>
+            <p>Institutional Integrity First.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
